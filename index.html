@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Hadir Harian</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="wrap">
+      <div class="shell">
+        <div class="topbar">
+          <div class="brand">
+            <div class="logo" aria-hidden="true"></div>
+            <div>
+              <h1>Hadir Harian</h1>
+              <p>Catatan kehadiran per hari & shift</p>
+            </div>
+          </div>
+          <div class="clockbox">
+            <div class="chip">Tanggal: <strong id="dateLabel">—</strong></div>
+            <div class="chip">Jam: <strong id="timeLabel">—</strong></div>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Input Kehadiran</h2>
+            <div class="hint">Satu orang · satu status · simpan</div>
+          </div>
+
+          <div class="panel-body">
+            <div class="grid">
+              <div>
+                <label for="datePick">Tanggal</label>
+                <input type="date" id="datePick" />
+              </div>
+              <div>
+                <label for="shiftPick">Shift</label>
+                <select id="shiftPick">
+                  <option value="Pagi">Pagi</option>
+                  <option value="Siang">Siang</option>
+                  <option value="Malam">Malam</option>
+                </select>
+              </div>
+              <div>
+                <label for="namePick">Nama Karyawan</label>
+                <select id="namePick"></select>
+              </div>
+              <div>
+                <label for="searchBox">Cari cepat (opsional)</label>
+                <input
+                  id="searchBox"
+                  placeholder="ketik nama untuk lompat..."
+                />
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div>
+              <label>Status</label>
+              <div class="status-pills" id="statusPills">
+                <div class="pill active" data-k="HADIR">
+                  <span class="dot"></span>Hadir
+                </div>
+                <div class="pill" data-k="TELAT">
+                  <span class="dot"></span>Telat
+                </div>
+                <div class="pill" data-k="IZIN">
+                  <span class="dot"></span>Izin
+                </div>
+                <div class="pill" data-k="SAKIT">
+                  <span class="dot"></span>Sakit
+                </div>
+                <div class="pill" data-k="CUTI">
+                  <span class="dot"></span>Cuti
+                </div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="grid" id="timeFields">
+              <div>
+                <label for="inTime">Jam Masuk</label>
+                <input type="time" id="inTime" />
+              </div>
+              <div>
+                <label for="outTime">Jam Pulang (opsional)</label>
+                <input type="time" id="outTime" />
+              </div>
+            </div>
+
+            <div style="margin-top: 10px">
+              <label for="note">Catatan (opsional)</label>
+              <input
+                id="note"
+                placeholder="misal: dinas luar, tugas lapangan, dll"
+              />
+            </div>
+
+            <div class="actions">
+              <button class="btn-primary" id="btnSave">Simpan</button>
+              <button class="btn-ghost" id="btnExport">Export CSV</button>
+              <button class="btn-danger" id="btnClear">
+                Bersihkan data tanggal ini
+              </button>
+            </div>
+
+            <div class="notice" id="noticeBox">
+              Mode input cepat: status Hadir/Telat akan menampilkan jam masuk.
+              Status lain fokus ke catatan saja.
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <div class="panel-head">
+            <h2>Ringkasan & Daftar</h2>
+            <div class="hint"><span id="countLabel">0</span> catatan</div>
+          </div>
+          <div class="panel-body">
+            <div class="summary" id="summaryGrid"></div>
+
+            <div class="divider"></div>
+
+            <div class="list" id="listBox">
+              <div class="item">
+                <div class="left">
+                  <div class="name" style="opacity: 0.75">
+                    Belum ada catatan.
+                  </div>
+                  <div class="sub">Mulai input dari panel kiri.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
